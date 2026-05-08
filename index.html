@@ -7,207 +7,55 @@
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --noir:#0a0a0a;
-    --blanc:#f4f0e8;
-    --rouge:#c0392b;
-    --or:#c9a84c;
-    --ambre:#e8832a;
-    --gris:rgba(244,240,232,0.08);
-  }
-
+  :root { --noir:#0a0a0a; --blanc:#f4f0e8; --rouge:#c0392b; --or:#c9a84c; --ambre:#e8832a; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-
   body {
-    background:var(--noir);
-    color:var(--blanc);
+    background:var(--noir); color:var(--blanc);
     font-family:'Courier Prime',monospace;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding:2rem 1rem 4rem;
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; padding:2.5rem 1.2rem 4rem;
     background-image:
       radial-gradient(ellipse 80% 40% at 20% 10%, rgba(38,75,22,0.25) 0%, transparent 65%),
       radial-gradient(ellipse 60% 50% at 80% 80%, rgba(18,18,42,0.3) 0%, transparent 60%),
       radial-gradient(ellipse 40% 30% at 50% 50%, rgba(95,62,18,0.15) 0%, transparent 55%);
   }
-
-  /* ── PROFIL ── */
-  .profil {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    margin-bottom:2.5rem;
-    animation:fadeUp 0.8s ease both;
-  }
-
-  .photo-wrap {
-    width:110px; height:110px;
-    border-radius:50%;
-    overflow:hidden;
-    border:2px solid rgba(201,168,76,0.4);
-    box-shadow:0 0 0 6px rgba(201,168,76,0.08), 0 0 30px rgba(192,57,43,0.15);
-    margin-bottom:1.2rem;
-  }
-  .photo-wrap img {
-    width:100%; height:100%;
-    object-fit:cover;
-    object-position:center top;
-    filter:grayscale(10%);
-  }
-
-  .profil-nom {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:2rem; letter-spacing:0.1em;
-    color:var(--blanc); margin-bottom:0.3rem;
-    text-align:center;
-  }
-
-  .profil-titre {
-    font-family:'Share Tech Mono',monospace;
-    font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase;
-    color:var(--or); opacity:0.8; text-align:center;
-    margin-bottom:0.8rem;
-  }
-
-  .profil-citation {
-    font-style:italic;
-    font-size:0.82rem;
-    color:rgba(244,240,232,0.4);
-    text-align:center;
-    max-width:280px;
-    line-height:1.6;
-  }
-
-  /* ── SÉPARATEUR ── */
-  .sep {
-    width:120px; height:1px;
-    background:linear-gradient(90deg, transparent, var(--rouge), var(--or), transparent);
-    margin:1.5rem auto;
-    opacity:0.5;
-  }
-
-  /* ── LIENS ── */
-  .liens {
-    width:100%;
-    max-width:400px;
-    display:flex;
-    flex-direction:column;
-    gap:0.8rem;
-  }
-
-  .lien {
-    display:flex;
-    align-items:center;
-    gap:1rem;
-    padding:1rem 1.2rem;
-    border:1px solid rgba(244,240,232,0.08);
-    background:rgba(244,240,232,0.02);
-    text-decoration:none;
-    color:var(--blanc);
-    transition:all 0.25s;
-    position:relative;
-    overflow:hidden;
-    animation:fadeUp 0.6s ease both;
-  }
-
-  .lien::before {
-    content:'';
-    position:absolute;
-    left:0; top:0; bottom:0;
-    width:3px;
-    transition:opacity 0.3s;
-    opacity:0.7;
-  }
-
+  .profil { display:flex; flex-direction:column; align-items:center; margin-bottom:2rem; animation:fadeUp 0.8s ease both; }
+  .photo-wrap { width:150px; height:150px; border-radius:50%; overflow:hidden; border:2px solid rgba(201,168,76,0.5); box-shadow:0 0 0 8px rgba(201,168,76,0.08), 0 0 40px rgba(192,57,43,0.2); margin-bottom:1.2rem; }
+  .photo-wrap img { width:100%; height:100%; object-fit:cover; object-position:center top; filter:grayscale(10%); }
+  .profil-nom { font-family:'Bebas Neue',sans-serif; font-size:2.4rem; letter-spacing:0.1em; color:var(--blanc); margin-bottom:0.4rem; text-align:center; }
+  .profil-titre { font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:0.8rem; text-align:center; }
+  .profil-citation { font-style:italic; font-size:0.9rem; color:rgba(244,240,232,0.45); text-align:center; max-width:280px; line-height:1.6; }
+  .sep { width:120px; height:1px; background:linear-gradient(90deg, transparent, var(--rouge), var(--or), transparent); margin:1.5rem auto; opacity:0.5; }
+  .section-label { font-family:'Share Tech Mono',monospace; font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(244,240,232,0.5); padding:1rem 0 0.5rem; border-bottom:1px solid rgba(244,240,232,0.1); margin-bottom:0.5rem; width:100%; }
+  .liens { width:100%; max-width:420px; display:flex; flex-direction:column; gap:0.7rem; }
+  .lien { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; border:1px solid rgba(244,240,232,0.1); background:rgba(244,240,232,0.03); text-decoration:none; color:var(--blanc); transition:all 0.25s; position:relative; overflow:hidden; }
+  .lien::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; opacity:0.8; }
   .lien:active { transform:scale(0.98); }
-  .lien:hover { background:rgba(244,240,232,0.04); }
-
-  /* Couleurs par univers */
+  .lien:hover { background:rgba(244,240,232,0.05); }
   .lien-linkedin::before { background:var(--or); }
-  .lien-mail::before { background:rgba(244,240,232,0.4); }
+  .lien-mail::before { background:rgba(244,240,232,0.5); }
   .lien-whatsapp::before { background:#25d366; }
   .lien-btob::before { background:var(--or); }
   .lien-rds::before { background:var(--ambre); }
   .lien-gibbor::before { background:var(--rouge); }
-
-  .lien-icone {
-    width:38px; height:38px;
-    border-radius:0;
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0;
-    font-size:1.1rem;
-  }
-
-  /* Icônes colorées */
-  .lien-linkedin .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.2); }
-  .lien-mail .lien-icone { color:rgba(244,240,232,0.6); border:1px solid rgba(244,240,232,0.1); }
-  .lien-whatsapp .lien-icone { color:#25d366; border:1px solid rgba(37,211,102,0.2); }
-  .lien-btob .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.2); }
-  .lien-rds .lien-icone { color:var(--ambre); border:1px solid rgba(232,131,42,0.2); }
-  .lien-gibbor .lien-icone { color:var(--rouge); border:1px solid rgba(192,57,43,0.2); }
-
+  .lien-icone { width:42px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .lien-linkedin .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.25); }
+  .lien-mail .lien-icone { color:rgba(244,240,232,0.7); border:1px solid rgba(244,240,232,0.15); }
+  .lien-whatsapp .lien-icone { color:#25d366; border:1px solid rgba(37,211,102,0.25); }
+  .lien-btob .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.25); }
+  .lien-rds .lien-icone { color:var(--ambre); border:1px solid rgba(232,131,42,0.25); }
+  .lien-gibbor .lien-icone { color:var(--rouge); border:1px solid rgba(192,57,43,0.25); }
   .lien-texte { flex:1; }
-
-  .lien-titre {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:1rem; letter-spacing:0.08em;
-    color:var(--blanc); display:block;
-    margin-bottom:0.15rem;
-  }
-
-  .lien-desc {
-    font-family:'Share Tech Mono',monospace;
-    font-size:0.58rem; letter-spacing:0.1em; text-transform:uppercase;
-    color:rgba(244,240,232,0.35);
-    line-height:1.4;
-  }
-
-  .lien-fleche {
-    color:rgba(244,240,232,0.2);
-    font-size:0.8rem;
-    flex-shrink:0;
-  }
-
-  /* Delays animation */
-  .lien:nth-child(1) { animation-delay:0.1s; }
-  .lien:nth-child(2) { animation-delay:0.2s; }
-  .lien:nth-child(3) { animation-delay:0.3s; }
-  .lien:nth-child(4) { animation-delay:0.4s; }
-  .lien:nth-child(5) { animation-delay:0.5s; }
-  .lien:nth-child(6) { animation-delay:0.6s; }
-
-  .section-label {
-    font-family:'Share Tech Mono',monospace;
-    font-size:0.58rem; letter-spacing:0.25em; text-transform:uppercase;
-    color:rgba(244,240,232,0.25);
-    padding:0.5rem 0 0.3rem;
-    border-bottom:1px solid rgba(244,240,232,0.06);
-    margin-bottom:0.2rem;
-  }
-
-  /* ── FOOTER ── */
-  .footer {
-    margin-top:2.5rem;
-    font-family:'Share Tech Mono',monospace;
-    font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase;
-    color:rgba(244,240,232,0.15);
-    text-align:center;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity:0; transform:translateY(16px); }
-    to { opacity:1; transform:translateY(0); }
-  }
+  .lien-titre { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:0.08em; color:var(--blanc); display:block; margin-bottom:0.2rem; }
+  .lien-url { font-family:'Share Tech Mono',monospace; font-size:0.62rem; letter-spacing:0.08em; color:var(--or); opacity:0.75; display:block; margin-bottom:0.2rem; }
+  .lien-desc { font-family:'Courier Prime',monospace; font-size:0.8rem; color:rgba(244,240,232,0.55); line-height:1.4; }
+  .lien-fleche { color:rgba(244,240,232,0.3); font-size:0.9rem; flex-shrink:0; }
+  .footer { margin-top:2.5rem; font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(244,240,232,0.4); text-align:center; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 </style>
 </head>
 <body>
 
-  <!-- PROFIL -->
   <div class="profil">
     <div class="photo-wrap">
       <img src="denis-photo.png" alt="Denis Deblevid">
@@ -219,79 +67,69 @@
 
   <div class="sep"></div>
 
-  <!-- LIENS -->
   <div class="liens">
 
-    <!-- RÉSEAUX -->
     <p class="section-label">Réseaux</p>
 
     <a href="https://www.linkedin.com/in/denisdeblevid" target="_blank" class="lien lien-linkedin">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-      </div>
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">LinkedIn</span>
+        <span class="lien-url">linkedin.com/in/denisdeblevid</span>
         <span class="lien-desc">Accompagnement & Performances</span>
       </div>
       <span class="lien-fleche">→</span>
     </a>
 
-    <!-- VITRINES -->
     <p class="section-label">Vitrines</p>
 
     <a href="https://denis-deblevid.fr" target="_blank" class="lien lien-btob">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
-      </div>
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">Entreprises & Groupes</span>
+        <span class="lien-url">denis-deblevid.fr</span>
         <span class="lien-desc">Relations & Business | Management, Coaching et Formation</span>
       </div>
       <span class="lien-fleche">→</span>
     </a>
 
     <a href="https://renaitredelasoif.fr" target="_blank" class="lien lien-rds">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">Particuliers</span>
+        <span class="lien-url">renaitredelasoif.fr</span>
         <span class="lien-desc">Philosophie · Coaching · Sens</span>
       </div>
       <span class="lien-fleche">→</span>
     </a>
 
     <a href="https://gibbor.fr" target="_blank" class="lien lien-gibbor">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 60 75" fill="none"><path d="M30 8 L30 45" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M18 18 L18 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M8 26 L8 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M42 18 L42 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M52 26 L52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 55 Q18 68 30 68 Q42 68 52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-      </div>
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 60 75" fill="none"><path d="M30 8 L30 45" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M18 18 L18 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M8 26 L8 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M42 18 L42 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M52 26 L52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 55 Q18 68 30 68 Q42 68 52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">Particuliers, Entreprises & Groupes</span>
+        <span class="lien-url">gibbor.fr</span>
         <span class="lien-desc">Nature · Survie · Self-Défense</span>
       </div>
       <span class="lien-fleche">→</span>
     </a>
 
-    <!-- CONTACT -->
     <p class="section-label">Contact</p>
 
-    <a href="mailto:denisdeblevidcontact@gmail.com" class="lien lien-mail">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </div>
+    <a href="mailto:denisdeblevidcontact@gmail.com" target="_blank" class="lien lien-mail">
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">Email</span>
+        <span class="lien-url">denisdeblevidcontact@gmail.com</span>
         <span class="lien-desc">Écrire directement</span>
       </div>
       <span class="lien-fleche">→</span>
     </a>
 
     <a href="https://wa.me/33783038800" target="_blank" class="lien lien-whatsapp">
-      <div class="lien-icone">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.972.004C5.384.004.004 5.384.004 11.972c0 2.116.556 4.101 1.528 5.823L.004 24l6.354-1.662a11.93 11.93 0 005.614 1.406h.005C18.561 23.744 24 18.364 24 11.777 24 5.19 18.561 0 11.972 0zm.005 21.744a9.914 9.914 0 01-5.054-1.38l-.361-.215-3.769.988 1.005-3.668-.236-.376a9.908 9.908 0 01-1.52-5.265c0-5.48 4.46-9.94 9.94-9.94s9.94 4.46 9.94 9.94-4.46 9.94-9.945 9.916z"/></svg>
-      </div>
+      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.972.004C5.384.004.004 5.384.004 11.972c0 2.116.556 4.101 1.528 5.823L.004 24l6.354-1.662a11.93 11.93 0 005.614 1.406h.005C18.561 23.744 24 18.364 24 11.777 24 5.19 18.561 0 11.972 0zm.005 21.744a9.914 9.914 0 01-5.054-1.38l-.361-.215-3.769.988 1.005-3.668-.236-.376a9.908 9.908 0 01-1.52-5.265c0-5.48 4.46-9.94 9.94-9.94s9.94 4.46 9.94 9.94-4.46 9.94-9.945 9.916z"/></svg></div>
       <div class="lien-texte">
         <span class="lien-titre">WhatsApp</span>
+        <span class="lien-url">+33 7 83 03 88 00</span>
         <span class="lien-desc">Échanger maintenant</span>
       </div>
       <span class="lien-fleche">→</span>
