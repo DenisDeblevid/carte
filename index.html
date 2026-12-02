@@ -3,141 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Denis Deblevid</title>
+<title>Denis Deblevid · NORIA HORIZON</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --noir:#0a0a0a; --blanc:#f4f0e8; --rouge:#c0392b; --or:#c9a84c; --ambre:#e8832a; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background:var(--noir); color:var(--blanc);
-    font-family:'Courier Prime',monospace;
-    min-height:100vh; display:flex; flex-direction:column;
-    align-items:center; padding:2.5rem 1.2rem 4rem;
-    background-image:
-      radial-gradient(ellipse 80% 40% at 20% 10%, rgba(38,75,22,0.25) 0%, transparent 65%),
-      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(18,18,42,0.3) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(95,62,18,0.15) 0%, transparent 55%);
+  :root {
+    --bleu: #234B5E;
+    --teal: #3B7A78;
+    --sable: #E8DCC9;
+    --cuivre: #B86F4C;
+    --cuivre-fonce: #A45B38;
+    --encre: #1a2e38;
+    --creme: #F4EFE6;
+    --blanc: #FFFFFF;
   }
-  .profil { display:flex; flex-direction:column; align-items:center; margin-bottom:2rem; animation:fadeUp 0.8s ease both; }
-  .photo-wrap { width:150px; height:150px; border-radius:50%; overflow:hidden; border:2px solid rgba(201,168,76,0.5); box-shadow:0 0 0 8px rgba(201,168,76,0.08), 0 0 40px rgba(192,57,43,0.2); margin-bottom:1.2rem; }
-  .photo-wrap img { width:100%; height:100%; object-fit:cover; object-position:center top; filter:grayscale(10%); }
-  .profil-nom { font-family:'Bebas Neue',sans-serif; font-size:2.4rem; letter-spacing:0.1em; color:var(--blanc); margin-bottom:0.4rem; text-align:center; }
-  .profil-titre { font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:0.8rem; text-align:center; }
-  .profil-citation { font-style:italic; font-size:0.9rem; color:rgba(244,240,232,0.45); text-align:center; max-width:280px; line-height:1.6; }
-  .sep { width:120px; height:1px; background:linear-gradient(90deg, transparent, var(--rouge), var(--or), transparent); margin:1.5rem auto; opacity:0.5; }
-  .section-label { font-family:'Share Tech Mono',monospace; font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(244,240,232,0.5); padding:1rem 0 0.5rem; border-bottom:1px solid rgba(244,240,232,0.1); margin-bottom:0.5rem; width:100%; }
-  .liens { width:100%; max-width:420px; display:flex; flex-direction:column; gap:0.7rem; }
-  .lien { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; border:1px solid rgba(244,240,232,0.1); background:rgba(244,240,232,0.03); text-decoration:none; color:var(--blanc); transition:all 0.25s; position:relative; overflow:hidden; }
-  .lien::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; opacity:0.8; }
-  .lien:active { transform:scale(0.98); }
-  .lien:hover { background:rgba(244,240,232,0.05); }
-  .lien-linkedin::before { background:var(--or); }
-  .lien-mail::before { background:rgba(244,240,232,0.5); }
-  .lien-whatsapp::before { background:#25d366; }
-  .lien-btob::before { background:var(--or); }
-  .lien-rds::before { background:var(--ambre); }
-  .lien-gibbor::before { background:var(--rouge); }
-  .lien-icone { width:42px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .lien-linkedin .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.25); }
-  .lien-mail .lien-icone { color:rgba(244,240,232,0.7); border:1px solid rgba(244,240,232,0.15); }
-  .lien-whatsapp .lien-icone { color:#25d366; border:1px solid rgba(37,211,102,0.25); }
-  .lien-btob .lien-icone { color:var(--or); border:1px solid rgba(201,168,76,0.25); }
-  .lien-rds .lien-icone { color:var(--ambre); border:1px solid rgba(232,131,42,0.25); }
-  .lien-gibbor .lien-icone { color:var(--rouge); border:1px solid rgba(192,57,43,0.25); }
-  .lien-texte { flex:1; }
-  .lien-titre { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:0.08em; color:var(--blanc); display:block; margin-bottom:0.2rem; }
-  .lien-url { font-family:'Share Tech Mono',monospace; font-size:0.62rem; letter-spacing:0.08em; color:var(--or); opacity:0.75; display:block; margin-bottom:0.2rem; }
-  .lien-desc { font-family:'Courier Prime',monospace; font-size:0.8rem; color:rgba(244,240,232,0.55); line-height:1.4; }
-  .lien-fleche { color:rgba(244,240,232,0.3); font-size:0.9rem; flex-shrink:0; }
-  .footer { margin-top:2.5rem; font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(244,240,232,0.4); text-align:center; }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--creme);
+    color: var(--encre);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1.2rem 3rem;
+  }
+  .wrap { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 1.4rem; }
+
+  /* Profil */
+  .profil { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .photo {
+    width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+    border: 3px solid var(--sable);
+    box-shadow: 0 0 0 6px rgba(184, 111, 76, 0.12);
+    margin-bottom: 1rem;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .nom {
+    font-family: 'Crimson Text', serif; font-weight: 600; font-size: 2rem;
+    color: var(--bleu); letter-spacing: 0.01em;
+  }
+  .titre {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--cuivre); margin-top: 0.4rem;
+  }
+
+  /* Cartes */
+  .carte {
+    background: var(--blanc);
+    border: 1px solid var(--sable);
+    border-radius: 14px;
+    padding: 1.3rem 1.2rem;
+  }
+  .carte-titre {
+    font-family: 'Crimson Text', serif; font-weight: 600; font-size: 1.35rem;
+    color: var(--bleu); margin-bottom: 0.4rem;
+  }
+  .carte-entete { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
+  .carte-entete .carte-titre { margin-bottom: 0; }
+  .logo-marque { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
+  .carte-texte { font-size: 0.86rem; line-height: 1.6; color: var(--encre); opacity: 0.85; margin-bottom: 1rem; }
+  .label {
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--teal); margin: 0 0 0.6rem 0.2rem;
+  }
+
+  /* ===== Animation des boutons principaux (reproduction Noria) ===== */
+  /* Reflet qui traverse le bouton */
+  .anime::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: -60%;
+    width: 45%;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.6), rgba(255,255,255,0));
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: btnShine 3.2s ease-in-out infinite;
+  }
+  /* Pulsation de l'échelle et de l'ombre, halo cuivre */
+  .anime {
+    position: relative;
+    overflow: hidden;
+    animation: ctaPulse 3.6s ease-in-out infinite;
+  }
+  .delai-1 { animation-delay: 1.2s; }
+  .delai-1::before { animation-delay: 1.2s; }
+  .delai-2 { animation-delay: 2.4s; }
+  .delai-2::before { animation-delay: 2.4s; }
+
+  @keyframes btnShine {
+    0%, 70% { left: -60%; }
+    100% { left: 130%; }
+  }
+  @keyframes ctaPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184, 111, 76, 0); }
+    50% { transform: scale(1.03); box-shadow: 0 6px 18px rgba(184, 111, 76, 0.35); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anime { animation: none; }
+    .anime::before { display: none; }
+  }
+
+  /* Bloc Noria : grand rectangle bleu cliquable vers le site */
+  .noria-bloc {
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    background: var(--bleu); color: var(--creme);
+    padding: 1.2rem 1rem; border-radius: 12px; text-decoration: none;
+    transition: background 0.2s; margin-bottom: 1rem;
+  }
+  .noria-bloc:hover { background: var(--encre); }
+  .noria-logo { width: 100%; max-width: 260px; height: auto; object-fit: contain; border-radius: 8px; }
+  .noria-url { font-size: 0.78rem; font-weight: 600; color: var(--sable); letter-spacing: 0.04em; }
+
+  .noria-cofondateur { font-size: 0.78rem; font-weight: 600; color: var(--cuivre); text-align: center; margin-bottom: 0.5rem; }
+  .noria-phrase { font-size: 0.86rem; line-height: 1.6; text-align: center; margin-bottom: 1rem; }
+
+  /* Boutons secondaires : contour bleu, plus petits */
+  .bouton-petit {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 0.9rem; border-radius: 8px; text-decoration: none;
+    font-size: 0.78rem; font-weight: 600; color: var(--bleu);
+    background: transparent; border: 1.2px solid var(--bleu);
+    margin-bottom: 0.45rem; transition: background 0.2s;
+  }
+  .bouton-petit:last-child { margin-bottom: 0; }
+  .bouton-petit:hover { background: var(--sable); }
+  .fleche { font-size: 0.85rem; opacity: 0.8; }
+
+  /* Bouton plein bleu, forme pilule */
+  .bouton {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 1.2rem; border-radius: 999px; text-decoration: none;
+    font-size: 0.86rem; font-weight: 600; background: var(--bleu); color: #fff;
+    margin-bottom: 0.55rem; transition: background 0.2s;
+  }
+  .bouton:last-child { margin-bottom: 0; }
+  .bouton:hover { background: var(--cuivre-fonce); }
+
+  /* Liens beige */
+  .lien {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.7rem 0.9rem; border-radius: 8px; text-decoration: none;
+    font-size: 0.82rem; color: var(--encre); background: var(--sable);
+    margin-bottom: 0.45rem; transition: filter 0.2s;
+  }
+  .lien:last-child { margin-bottom: 0; }
+  .lien:hover { filter: brightness(0.97); }
+  .lien span:last-child { color: var(--cuivre); font-weight: 700; }
+
+  /* Réseaux sociaux */
+  .reseaux { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .reseau {
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    padding: 0.65rem 0.5rem; border-radius: 8px; text-decoration: none;
+    font-size: 0.78rem; font-weight: 600; color: var(--bleu);
+    border: 1.2px solid var(--bleu); background: transparent; transition: background 0.2s;
+  }
+  .reseau:hover { background: var(--sable); }
+  .reseau-marque { font-size: 0.66rem; color: var(--cuivre); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Carrière */
+  .carriere {
+    display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+    margin-top: 0.55rem; padding: 1rem; border-radius: 10px; text-decoration: none;
+    background: var(--sable); border-left: 3px solid var(--cuivre); transition: filter 0.2s;
+  }
+  .carriere:hover { filter: brightness(0.97); }
+  .carriere-titre {
+    font-family: 'Crimson Text', serif; font-style: italic; font-size: 1.15rem; color: var(--bleu);
+  }
+  .carriere-action { font-size: 0.78rem; font-weight: 600; color: var(--teal); letter-spacing: 0.02em; }
+
+  .bandeau { height: 1px; background: linear-gradient(90deg, transparent, var(--cuivre), transparent); opacity: 0.5; margin: 0.2rem 0; }
+
+  .pied {
+    margin-top: 0.8rem; text-align: center; font-size: 0.66rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--bleu); opacity: 0.7;
+  }
+  .devise {
+    font-family: 'Crimson Text', serif; font-style: italic; font-size: 0.95rem;
+    color: var(--cuivre); text-align: center; margin-top: 0.4rem;
+  }
 </style>
 </head>
 <body>
+<main class="wrap">
 
-  <div class="profil">
-    <div class="photo-wrap">
+  <header class="profil">
+    <div class="photo">
       <img src="denis-photo.png" alt="Denis Deblevid">
     </div>
-    <h1 class="profil-nom">Denis Deblevid</h1>
-    <p class="profil-titre">Consultant · Formateur · Fondateur</p>
-    <p class="profil-citation">"Le courage n'attend jamais la permission."</p>
-  </div>
+    <h1 class="nom">Denis Deblevid</h1>
+    <p class="titre">Consultant · Formateur · Fondateur</p>
+  </header>
 
-  <div class="sep"></div>
+  <!-- NORIA HORIZON -->
+  <section class="carte">
+    <p class="noria-cofondateur">Co-fondé avec Florian Dhaussy</p>
 
-  <div class="liens">
-
-    <p class="section-label">Réseaux</p>
-
-    <a href="https://www.linkedin.com/in/denisdeblevid" target="_blank" class="lien lien-linkedin">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">LinkedIn</span>
-        <span class="lien-url">linkedin.com/in/denisdeblevid</span>
-        <span class="lien-desc">Accompagnement & Performances</span>
-      </div>
-      <span class="lien-fleche">→</span>
+    <a class="noria-bloc anime" href="https://noriahorizon.fr" target="_blank" rel="noopener">
+      <img class="noria-logo" src="logo-noria-horizon.png" alt="Logo NORIA HORIZON" onerror="this.remove()">
+      <span class="noria-url">noriahorizon.fr →</span>
     </a>
 
-    <p class="section-label">Vitrines</p>
+    <p class="noria-phrase">Un collectif d'experts indépendants en coaching, formation, conseil RH et bien d'autres domaines, qui accompagne les particuliers, les managers, les indépendants, les entreprises, les équipes et les organisations à développer leur potentiel.</p>
 
-    <a href="https://denis-deblevid.fr" target="_blank" class="lien lien-btob">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">Entreprises & Groupes</span>
-        <span class="lien-url">denis-deblevid.fr</span>
-        <span class="lien-desc">Relations & Business | Management, Coaching et Formation</span>
-      </div>
-      <span class="lien-fleche">→</span>
+    <a class="bouton-petit anime delai-1" href="https://noriahorizon.fr/#tunnel" target="_blank" rel="noopener">
+      <span>Réserver mon Instant Horizon</span><span class="fleche">→</span>
     </a>
-
-    <a href="https://renaitredelasoif.fr" target="_blank" class="lien lien-rds">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">Particuliers</span>
-        <span class="lien-url">renaitredelasoif.fr</span>
-        <span class="lien-desc">Philosophie · Coaching · Sens</span>
-      </div>
-      <span class="lien-fleche">→</span>
+    <a class="bouton-petit anime delai-2" href="https://noriahorizon.fr/cartographie.html" target="_blank" rel="noopener">
+      <span>Effectuer ma cartographie mentale</span><span class="fleche">→</span>
     </a>
+  </section>
 
-    <a href="https://gibbor.fr" target="_blank" class="lien lien-gibbor">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 60 75" fill="none"><path d="M30 8 L30 45" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M18 18 L18 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M8 26 L8 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M42 18 L42 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M52 26 L52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 55 Q18 68 30 68 Q42 68 52 55" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">Particuliers, Entreprises & Groupes</span>
-        <span class="lien-url">gibbor.fr</span>
-        <span class="lien-desc">Nature · Survie · Self-Défense</span>
-      </div>
-      <span class="lien-fleche">→</span>
+  <div class="bandeau"></div>
+
+  <!-- Deux branches -->
+  <p class="label">Mon expertise chez Noria Horizon, sur deux branches</p>
+
+  <!-- Renaître de la Soif -->
+  <section class="carte">
+    <div class="carte-entete">
+      <img class="logo-marque" src="logo-renaitre-de-la-soif.png" alt="Logo Renaître de la Soif" onerror="this.remove()">
+      <h2 class="carte-titre">Renaître de la Soif</h2>
+    </div>
+    <p class="carte-texte">Un accompagnement philosophique et un coaching traditionnel, individuel, à Marseille, fondé sur la Méthode des 4P (Psychologique, Physique, Philosophique, Pneuma). Pour les personnes confrontées à la fatigue, aux tensions relationnelles, à un manque de confiance ou à une question de sens.</p>
+    <a class="bouton anime" href="https://renaitredelasoif.fr" target="_blank" rel="noopener"><span>Visiter renaitredelasoif.fr</span><span class="fleche">→</span></a>
+    <a class="lien" href="https://665240ff.sibforms.com/serve/MUIFACZkXYBN5zJEwBmve34opIxzw7yExXX1wdrZpJ4PYWOGBvd-YGh2m0MCUsFtR_mhjFK3ZI9Eix44dHxedrKCOvNlXDf3TBbnVSHX7dqvRqc5dfwditRVFmCPNlbA_wacBCzDw1jEUjYLIMdjNUHjqfSjl4MIoNJ-iq80D_UJUDaXM3BxXd07hHuWbCjPhnYshJF2xRmuLP4qwA==" target="_blank" rel="noopener"><span>Recevoir le guide gratuit</span><span>→</span></a>
+    <a class="lien" href="https://denisdeblevid.github.io/mon-cv/questionnaire-particuliers.html" target="_blank" rel="noopener"><span>Faire le questionnaire « Par où commencer ? »</span><span>→</span></a>
+  </section>
+
+  <!-- Gibbor Roots Process -->
+  <section class="carte">
+    <div class="carte-entete">
+      <img class="logo-marque" src="logo-gibbor.png" alt="Logo Gibbor" onerror="this.remove()">
+      <h2 class="carte-titre">Gibbor Roots Process</h2>
+    </div>
+    <p class="carte-texte">Une méthode qui vous est proposée pour vous dépasser, prendre ou reprendre confiance en soi et apprendre la cohésion d'équipe, à Marseille et en région PACA. Stages immersifs en nature (bushcraft, survie, self-défense) et programmes de team building pour les entreprises.</p>
+    <a class="bouton anime" href="https://gibbor.fr" target="_blank" rel="noopener"><span>Visiter gibbor.fr</span><span class="fleche">→</span></a>
+    <a class="lien" href="https://gibbor.fr/questionnaire.html" target="_blank" rel="noopener"><span>Passer le test « Définir son niveau »</span><span>→</span></a>
+  </section>
+
+  <div class="bandeau"></div>
+
+  <!-- Réseaux -->
+  <p class="label">Réseaux</p>
+  <section class="carte">
+    <div class="reseaux">
+      <a class="reseau" href="https://www.linkedin.com/company/noria-horizon/?viewAsMember=true" target="_blank" rel="noopener"><span class="reseau-marque">Noria</span> LinkedIn</a>
+      <a class="reseau" href="https://www.facebook.com/profile.php?id=61593631417227" target="_blank" rel="noopener"><span class="reseau-marque">Noria</span> Facebook</a>
+      <a class="reseau" href="https://www.tiktok.com/@noriahorizon" target="_blank" rel="noopener"><span class="reseau-marque">Noria</span> TikTok</a>
+      <a class="reseau" href="https://www.tiktok.com/@denisdeblevid" target="_blank" rel="noopener"><span class="reseau-marque">Coach</span> TikTok</a>
+      <a class="reseau" href="https://www.facebook.com/GibborRootsProcess/" target="_blank" rel="noopener"><span class="reseau-marque">Gibbor</span> Facebook</a>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <p class="label">Profil professionnel</p>
+  <section class="carte">
+    <a class="bouton anime" href="https://www.linkedin.com/in/denisdeblevid" target="_blank" rel="noopener">
+      <span>Mon profil LinkedIn</span><span class="fleche">→</span>
     </a>
-
-    <p class="section-label">Contact</p>
-
-    <a href="mailto:denisdeblevidcontact@gmail.com" target="_blank" class="lien lien-mail">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">Email</span>
-        <span class="lien-url">denisdeblevidcontact@gmail.com</span>
-        <span class="lien-desc">Écrire directement</span>
-      </div>
-      <span class="lien-fleche">→</span>
+    <a class="carriere" href="https://denis-deblevid.fr" target="_blank" rel="noopener">
+      <span class="carriere-titre">Ma carrière en un site</span>
+      <span class="carriere-action">Accéder au site · denis-deblevid.fr →</span>
     </a>
+  </section>
 
-    <a href="https://wa.me/33783038800" target="_blank" class="lien lien-whatsapp">
-      <div class="lien-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.972.004C5.384.004.004 5.384.004 11.972c0 2.116.556 4.101 1.528 5.823L.004 24l6.354-1.662a11.93 11.93 0 005.614 1.406h.005C18.561 23.744 24 18.364 24 11.777 24 5.19 18.561 0 11.972 0zm.005 21.744a9.914 9.914 0 01-5.054-1.38l-.361-.215-3.769.988 1.005-3.668-.236-.376a9.908 9.908 0 01-1.52-5.265c0-5.48 4.46-9.94 9.94-9.94s9.94 4.46 9.94 9.94-4.46 9.94-9.945 9.916z"/></svg></div>
-      <div class="lien-texte">
-        <span class="lien-titre">WhatsApp</span>
-        <span class="lien-url">+33 7 83 03 88 00</span>
-        <span class="lien-desc">Échanger maintenant</span>
-      </div>
-      <span class="lien-fleche">→</span>
-    </a>
+  <footer>
+    <p class="devise">Ἀρκεῖ Προκόπτω · C'est suffisant, j'avance.</p>
+    <p class="pied">Denis Deblevid · Marseille · France · 2026</p>
+  </footer>
 
-  </div>
-
-  <p class="footer">Denis Deblevid · Marseille · France · 2026</p>
-
+</main>
 </body>
 </html>
